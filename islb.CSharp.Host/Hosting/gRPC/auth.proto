@@ -1,0 +1,195 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "islb.CSharp.Host.gRPC";
+
+package auth;
+
+import "Hosting/gRPC/google/api/annotations.proto";
+
+import "google/protobuf/any.proto";
+
+service AuthService {
+  rpc Register (RegisterRequest) returns (RegisterResponse)
+  {
+	option (google.api.http) =
+	{
+		post: "/v1/register"
+	};
+  }
+
+  rpc Login (LoginRequest) returns (LoginResponse)
+  {
+	option (google.api.http) =
+	{
+		post: "/v1/login"
+	};
+  }
+
+  rpc ProcessCommand (GrpcCommand) returns (GrpcCommandResponse){
+	option (google.api.http) =
+	{
+		post: "/v1/processCommand"
+	};
+  }
+
+  rpc BindToAccount (stream GrpcCommand) returns (stream GrpcCommandResponse)
+  {
+	option (google.api.http) = {
+      post: "/v1/roundtrip"
+	};
+  }
+
+}
+
+message RegisterRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string message = 2;
+  string accountId = 3;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+
+message LoginResponse {
+  bool success = 1;
+  string token = 2;
+}
+
+
+message PingRequest {
+  string token = 1;  
+}
+
+message PingResponse {
+  bool message = 1;
+}
+
+
+enum OrderSide1 {
+    UNKNOWN = 0;
+    BUY = 1;
+    SELL = 2;
+}
+message OrderType1 {
+    oneof type {
+        LimitOrder limit = 1;
+        MarketOrder market = 2;
+    }
+}
+message LimitOrder {
+    double price = 1; 
+}
+message MarketOrder {
+}
+message NewOrderRequest {
+	string baseSymbol=1;
+    string quoteSymbol = 2;
+    OrderSide1 OrderSide1 = 3;
+    OrderType1 OrderType1 = 4;
+    double quantity = 5; 
+	string exchange = 6;
+}
+
+message AccountCommand {
+    oneof command {
+        NewOrderRequest NewOrder = 1;
+    }
+}
+
+
+message ExchangeEvent {
+	oneof fields{
+		Zaebis Zaebis = 1;
+		VseHuevo VseHuevo = 2;
+	}
+}
+message Zaebis 
+{
+	string message =1; 
+}
+message VseHuevo 
+{
+	string message =1; 
+
+}
+
+message AccountEvent {
+
+	oneof fields{
+		OrderSending OrderSending= 1;
+		OrderPending OrderPending = 2;
+		OrderRejected OrderRejected = 3;
+		OrderUpdated OrderUpdated = 4;
+	}
+}
+
+message OrderSending{
+	string OrderId = 1;
+}
+message OrderPending 
+{
+}
+message OrderRejected 
+{
+}
+message OrderUpdated 
+{
+}
+
+
+message ExchangeCommand {
+	oneof fields {
+		UpdateOrder placeOrder = 1;
+		PerformVseHerovo performVseHerovo = 2;
+	}
+}
+message PerformVseHerovo {
+}
+message UpdateOrder {
+	oneof fields{
+		Sending Sending = 1;
+		Pending Pending = 2;
+		Filled Filled = 3;
+	}
+}
+message Sending {
+	string Symbol = 1;
+}
+message Pending {
+}
+message Filled {
+}
+
+
+
+
+message OrderSendingEvent {
+  string OrderId = 1;  
+}
+
+message NopCommand 
+{
+}
+
+message GrpcCommand {
+  oneof fields {
+    AccountCommand Account = 1;
+	ExchangeCommand Exchange = 2;
+    NopCommand Nop = 3;
+  }
+}
+
+message GrpcCommandResponse {
+  oneof fields {
+    AccountEvent AccountEvent = 1;
+	ExchangeEvent ExchangeEvent = 2;
+  }
+}

@@ -1,0 +1,12 @@
+﻿syntax = "proto3";
+
+
+option csharp_namespace = "islb.CSharp.Host.Services.External.IslbExchange.proto.types";
+
+package islb.CSharp.Host.Services.External.IslbExchange.proto.types;
+
+
+message DecimalValue {
+  int64 units = 1;
+  int32 nanos = 2;
+}

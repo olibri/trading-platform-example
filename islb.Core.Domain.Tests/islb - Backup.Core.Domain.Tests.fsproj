@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+
+    <IsPackable>false</IsPackable>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Extensions\Execute.fs" />
+    <Compile Include="Extensions\Convert.fs" />
+    <Compile Include="Extensions\Expect.fs" />
+    <Compile Include="Extensions\DefaultValues.fs" />
+    <Compile Include="Extensions\Handler.fs" />
+    <Compile Include="Extensions\Builders\NewOrderRequestBuilder.fs" />
+    <Compile Include="Extensions\Builders\InternalOrderBuilder.fs" />
+    <Compile Include="Extensions\Builders\StateBuilder.fs" />
+    <Compile Include="Extensions\Builders\AccountBuilder.fs" />
+    <Compile Include="Extensions\TestAccounts.fs" />
+    <Compile Include="Extensions\Errors.fs" />
+    <Compile Include="RiskTests.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="FluentAssertions" Version="7.0.0-alpha.4" />
+    <PackageReference Include="FsCheck" Version="2.16.6" />
+    <PackageReference Include="FsCheck.Xunit" Version="2.16.6" />
+    <PackageReference Include="FsUnit.xUnit" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\islb.Core.Domain\islb.Core.Domain.fsproj" />
+    <ProjectReference Include="..\islb.CSharp.Host\islb.CSharp.Host.csproj" />
+  </ItemGroup>
+
+</Project>

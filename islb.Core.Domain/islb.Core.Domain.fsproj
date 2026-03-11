@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <WarningsAsErrors>3239;FS0025;0025</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="IslbFunctions.fs" />
+    <Compile Include="DomainTypes.fs" />
+    <Compile Include="Errors.fs" />
+    <Compile Include="Modules\Risks.fs" />
+    <Compile Include="Modules\Account.fs" />
+    <Compile Include="Modules\Admin.fs" />
+    <Compile Include="Modules\Exchange.fs" />
+    <Compile Include="Modules\Finance.fs" />
+    <Compile Include="Modules\AccountClaims.fs" />
+    <Compile Include="EdgeTypes.fs" />
+    <Compile Include="Utils.fs" />
+    <Compile Include="StateLogic.fs" />
+    <Compile Include="Logic\Risks.Logic.fs" />
+    <Compile Include="Logic\AdminLogic.fs" />
+    <Compile Include="Logic\Account.Logic.fs" />
+    <Compile Include="Logic\Market.Logic.fs" />
+    <Compile Include="Logic\Exchange.Logic.fs" />
+    <Compile Include="Logic\Finance.Logic.fs" />
+    <Compile Include="Logger.fs" />
+    <Compile Include="CommandHandler.fs" />
+  </ItemGroup>
+
+</Project>

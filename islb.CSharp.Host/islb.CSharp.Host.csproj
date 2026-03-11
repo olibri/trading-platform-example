@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="8.1.0" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Binance.Net" Version="10.5.0" />
+    <PackageReference Include="Consul" Version="1.7.14.4" />
+    <PackageReference Include="ErrorOr" Version="2.0.1" />
+    <PackageReference Include="Google.Protobuf" Version="3.28.2" />
+    <PackageReference Include="Grpc.AspNetCore.Web" Version="2.66.0" />
+    <PackageReference Include="Grpc.Core" Version="2.46.6" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.66.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.66.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Islb.Mds.Client" Version="1.1.14" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.1.0" />
+    <PackageReference Include="Microsoft.Orleans.Client" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Clustering.Consul" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Core" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Core.Abstractions" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.ProtobufNet" Version="3.7.2" />
+    <PackageReference Include="Microsoft.Orleans.Serialization.FSharp" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Serialization.Protobuf" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Serialization.NewtonsoftJson" Version="8.2.0" />
+    <PackageReference Include="Microsoft.Orleans.Server" Version="8.2.0" />
+    <PackageReference Include="MongoDB.Driver" Version="2.29.0" />
+    <PackageReference Include="Orleans.Providers.MongoDB" Version="8.1.0" />
+    <PackageReference Include="OrleansDashboard" Version="8.2.0" />
+    <PackageReference Include="RestSharp" Version="112.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Hosting\gRPC\google\api\*.proto" GrpcServices="Server" />
+    <None Remove="Hosting\gRPC\google\api\any.proto" />
+
+    <Protobuf Include="Hosting\gRPC\auth.proto" GrpcServices="Both" />
+    <Protobuf Include="Services\External\Exchanges\IslbExchange\proto\execution.proto" GrpcServices="Both" />
+    <Protobuf Include="Services\External\Exchanges\IslbExchange\proto\types\decimal_value.proto" GrpcServices="Both" />
+  </ItemGroup>
+  <ItemGroup>
+        <InternalsVisibleTo Include="islb.Csharp.Host.Tests" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\" />
+    <Folder Include="Hosting\Mapping\" />
+    <Folder Include="Serializer\" />
+    <Folder Include="Services\Orleans\Grains\Exchange\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\islb.Core.Domain\islb.Core.Domain.fsproj" />
+  </ItemGroup>
+
+</Project>
